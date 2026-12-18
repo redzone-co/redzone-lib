@@ -38,6 +38,7 @@ class LoggingMiddleware(BaseHTTPMiddleware):
         response_body = b""
         async for chunk in response.body_iterator:
             response_body += chunk
+
         try:
             response_data = json.loads(response_body)
         except ValueError:
