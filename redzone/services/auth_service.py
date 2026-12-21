@@ -4,6 +4,9 @@ from ..settings import AUTH_SERVICE_URL
 
 class AuthService(Service):
     request_base_url: str = AUTH_SERVICE_URL
+    mask_request_data_fields: list = [
+        "client_secret",
+    ]
     mask_response_data_fields: list = [
         "access_token",
     ]
