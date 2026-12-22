@@ -4,9 +4,19 @@ import sentry_sdk
 from sentry_sdk.integrations.aws_lambda import AwsLambdaIntegration
 from sentry_sdk.integrations.logging import LoggingIntegration
 
-from .settings import ENVIRONMENT, PROJECT_NAME, SENTRY_DSN
-from .utils.logger import logger
-from .utils.trace import Trace
+# disable 3rd party logging
+logging.getLogger("aiobotocore").setLevel(logging.CRITICAL)
+logging.getLogger("asyncio").setLevel(logging.CRITICAL)
+logging.getLogger("boto3").setLevel(logging.CRITICAL)
+logging.getLogger("botocore").setLevel(logging.CRITICAL)
+logging.getLogger("httpcore").setLevel(logging.CRITICAL)
+logging.getLogger("httpx").setLevel(logging.CRITICAL)
+logging.getLogger("requests").setLevel(logging.CRITICAL)
+logging.getLogger("urllib3").setLevel(logging.CRITICAL)
+
+from .settings import ENVIRONMENT, PROJECT_NAME, SENTRY_DSN  # noqa: E402
+from .utils.logger import logger  # noqa: E402
+from .utils.trace import Trace  # noqa: E402
 
 if ENVIRONMENT in ["staging", "sandbox", "production"]:
     sentry_sdk.init(
