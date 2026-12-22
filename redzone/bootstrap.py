@@ -23,5 +23,4 @@ if ENVIRONMENT in ["staging", "sandbox", "production"]:
 
 logger.logger.setLevel(logging.DEBUG)
 
-# initialize trace logging
 Trace.initializing_logging(f"%(trace_id)s:%(levelname)s:{PROJECT_NAME}:%(message)s")
